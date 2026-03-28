@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Puzzle DFS</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        h1 {
+            color: #311728;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 220px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #c59bdb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #9271a2;
+        }
+
+        .contenedor {
+            margin-top: 20px;
+        }
+
+        .paso {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 5px rgba(0,0,0,0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 50px);
+            gap: 5px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .celda {
+            width: 50px;
+            height: 50px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Puzzle Lineal DFS</h1>
+
+    <p>Ejemplo: 4,2,3,1</p>
+
+    <input id="inicio" placeholder="Estado inicial">
+    <br>
+    <input id="objetivo" placeholder="Estado objetivo">
+    <br><br>
+
+    <button onclick="resolver()">Resolver</button>
+
+    <div class="contenedor" id="resultado"></div>
+
+    <script>
+        async function resolver() {
+            const inicio = document.getElementById("inicio").value.split(",").map(Number);
+            const objetivo = document.getElementById("objetivo").value.split(",").map(Number);
+
+            const res = await fetch("http://127.0.0.1:5000/resolver", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ inicio, objetivo })
+            });
+
+            const data = await res.json();
+            const contenedor = document.getElementById("resultado");
+
+            contenedor.innerHTML = "";
+
+            if (data.camino) {
+                data.camino.forEach((estado, i) => {
+                    const paso = document.createElement("div");
+                    paso.className = "paso";
+
+                    paso.innerHTML = `<b>Paso ${i}</b>`;
+
+                    const grid = document.createElement("div");
+                    grid.className = "grid";
+
+                    estado.forEach(num => {
+                        const celda = document.createElement("div");
+                        celda.className = "celda";
+                        celda.innerText = num;
+                        grid.appendChild(celda);
+                    });
+
+                    paso.appendChild(grid);
+                    contenedor.appendChild(paso);
+                });
+            } else {
+                contenedor.innerHTML = "<p>No hay solución</p>";
+            }
+        }
+    </script>
+
+</body>
+</html>
