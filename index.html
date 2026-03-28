@@ -12,7 +12,7 @@
         }
 
         h1 {
-            color: #311728;
+            color: #333;
         }
 
         input {
@@ -24,14 +24,14 @@
 
         button {
             padding: 10px 20px;
-            background: #c59bdb;
+            background: #007BFF;
             color: white;
             border: none;
             cursor: pointer;
         }
 
         button:hover {
-            background: #9271a2;
+            background: #0056b3;
         }
 
         .contenedor {
@@ -70,7 +70,7 @@
 
 <body>
 
-    <h1>Puzzle Lineal DFS</h1>
+    <h1>🧩 Puzzle DFS</h1>
 
     <p>Ejemplo: 4,2,3,1</p>
 
@@ -88,7 +88,7 @@
             const inicio = document.getElementById("inicio").value.split(",").map(Number);
             const objetivo = document.getElementById("objetivo").value.split(",").map(Number);
 
-            const res = await fetch("http://127.0.0.1:5000/resolver", {
+            const res = await fetch("/resolver", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
